@@ -1,7 +1,7 @@
 """UI: авторизация (предусловие для остальных тестов)."""
 import allure
 import pytest
-from playwright.sync_api import Browser
+from playwright.sync_api import Browser, expect
 
 from config.config import Settings
 from pages.login_page import LoginPage
@@ -15,6 +15,7 @@ from pages.login_page import LoginPage
 def test_login_success(browser: Browser, settings: Settings) -> None:
     if not settings.has_credentials:
         pytest.skip("Не заданы LOGIN/PASSWORD в .env")
+    expect.set_options(timeout=settings.timeout)
     context = browser.new_context(locale="ru-RU")
     try:
         page = context.new_page()

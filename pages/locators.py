@@ -22,6 +22,8 @@ class LoginLocators:
     FORM = "form.login-form"
     EMAIL_PLACEHOLDER = "example@mail.ru"  # placeholder поля E-mail
     PASSWORD_PLACEHOLDER = "Введите пароль"  # placeholder поля «Пароль»
+    EMAIL_INPUT = 'input[type="email"], input[name="email"], input[name="login"]'  # запасной локатор
+    PASSWORD_INPUT = 'input[type="password"]'  # запасной локатор
     SUBMIT_TEXT = "Войти"  # текст кнопки входа
     ERROR = ".login-error"  # блок ошибки «Неверный e-mail или пароль» (в тестах не используется, не сверялся)
 

@@ -53,7 +53,7 @@ def load_settings() -> Settings:
         company_id=_get_optional("COMPANY_ID"),
         api_key=_get_optional("API_KEY"),
         headless=_get_bool("HEADLESS", True),
-        timeout=int(os.getenv("TIMEOUT", "15000")),
+        timeout=int(os.getenv("TIMEOUT", "30000")),
     )
 
 

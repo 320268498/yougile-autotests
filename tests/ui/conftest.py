@@ -33,6 +33,7 @@ def auth_state(browser: Browser, settings: Settings, tmp_path_factory: pytest.Te
     """Один вход через UI на всю сессию; состояние (cookies + localStorage) сохраняется в файл."""
     if not settings.has_credentials:
         pytest.skip("Не заданы LOGIN/PASSWORD в .env")
+    expect.set_options(timeout=settings.timeout)
     context = browser.new_context(locale="ru-RU")
     page = context.new_page()
     page.set_default_timeout(settings.timeout)
